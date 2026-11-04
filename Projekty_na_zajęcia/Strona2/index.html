@@ -3,63 +3,320 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strona – Techniki WWW</title>
-    <!-- Dołączenie Bootstrap 5 -->
+    <title>Zwierzęta Dżungli – Galeria i Ciekawostki</title>
+
+    <!-- 1. Baza: Bootstrap 5 -->
     <link rel="stylesheet" 
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    
+    <!-- 2. Własny styl dżungli -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-light p-3 p-md-4">
+<body class="p-2 p-md-4">
 
-    <!-- Główny kontener o maks. szerokości, wycentrowany, z białym tłem, zaokrągleniami i cieniem -->
-    <div class="container bg-white rounded-4 shadow-sm overflow-hidden p-0" style="max-width: 900px;">
+    <!-- GŁÓWNY KONTENER STRONY -->
+    <div id="main-container" class="container rounded-4 shadow-lg overflow-hidden p-0 my-3" style="max-width: 1100px;">
 
-        <!-- NAGŁÓWEK: Flexbox pionowy, zielone tło, wyśrodkowany tekst -->
-        <header class="bg-success text-white text-center p-4 d-flex flex-column align-items-center justify-content-center gap-2">
-            <h1 class="h2 m-0 fw-bold">Przykładowa strona w HTML</h1>
-            <p class="m-0 opacity-75">Projekt w ramach kursu Techniki WWW</p>
+        <!-- NAGŁÓWEK: Flexbox pionowy -->
+        <header id="jungle-header" class="text-white text-center p-4 p-md-5 d-flex flex-column align-items-center justify-content-center gap-2">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase">🌿 Lasy Deszczowe</span>
+            <h1 class="display-6 fw-bold m-0">Fascynujący Mieszkańcy Dżungli</h1>
+            <p class="lead m-0 opacity-75">Kliknij w zdjęcie dowolnego zwierzęcia, aby zobaczyć je w pełnym rozmiarze</p>
+            
+            <!-- Interaktywne przyciski nawigacyjne (każdy prowadzi do osobnej sekcji ID) -->
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+                <a href="#ssaki" class="btn btn-outline-light btn-sm rounded-pill px-3">🐾 Ssaki</a>
+                <a href="#ptaki" class="btn btn-outline-light btn-sm rounded-pill px-3">🦜 Ptaki</a>
+                <a href="#plazy" class="btn btn-outline-light btn-sm rounded-pill px-3">🐸 Płazy</a>
+            </div>
         </header>
 
-        <!-- ZAWARTOŚĆ GŁÓWNA: Kontener Flexbox z zawijaniem i odstępem -->
-        <main class="p-4 d-flex flex-column flex-md-row gap-4">
+        <!-- SEKCJA GŁÓWNA (MAIN) -->
+        <main id="gallery-section" class="p-4 d-flex flex-column gap-5">
 
-            <!-- KARTA 1: Opis projektu (flex-fill daje efekt 'flex: 1') -->
-            <section class="card flex-fill border rounded-3 p-3 shadow-none">
-                <div class="card-body p-0 d-flex flex-column">
-                    <h2 class="card-title h4 mb-3">Opis projektu</h2>
-                    <p class="card-text text-secondary mb-3">
-                        Przykładowa strona oparta na bibliotece Bootstrap 5 i wbudowanym Flexboxie.
-                    </p>
+            <!-- ================= SEKCJA 1: SSAKI ================= -->
+            <section id="ssaki">
+                <h3 class="text-success-emphasis fw-bold border-bottom border-success pb-2 mb-3 d-flex align-items-center gap-2">
+                    <span>🐆</span> Ssaki Lasów Deszczowych
+                </h3>
+                <div class="d-flex flex-column flex-md-row gap-4">
                     
-                    <!-- Odpowiednik klasy .box: jasne tło, zielony pasek z lewej, zaokrąglenie -->
-                    <div class="bg-light border-start border-4 border-success p-3 rounded-end mt-auto">
-                        <strong></strong> Przykładowa strona www
-                    </div>
+                    <!-- KARTA 1: JAGUAR -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="jaguar.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Jaguar Amerykański"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalJaguar"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Jaguar Amerykański</h4>
+                            <p class="card-text text-secondary">Trzeci największy kot na świecie. Uwielbia wodę i potrafi przegryźć kłami najtwardsze skorupy żółwi.</p>
+                            
+                            <div class="border-start border-4 border-success bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Status:</strong> Bliski zagrożenia</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Amazonia, Ameryka Środkowa</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KARTA 2: LENIWIEC -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="leniwiec.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Leniwiec na gałęzi"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalLeniwiec"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Leniwiec Trójpalczasty</h4>
+                            <p class="card-text text-secondary">Mistrz powolnego życia. W jego gęstym futrze rosną mikroskopijne glony, dające mu naturalny zielony kamuflaż.</p>
+                            
+                            <div class="border-start border-4 border-warning bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Prędkość:</strong> 0.27 km/h</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Wysokie korony drzew tropikalnych</small>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </section>
 
-            <!-- KARTA 2: Kontakt (lekko zielonkawe tło) -->
-            <section class="card flex-fill border rounded-3 p-3 bg-success-subtle shadow-none">
-                <div class="card-body p-0">
-                    <h2 class="card-title h4 mb-3 text-success-emphasis">Kontakt</h2>
-                    
-                    <!-- Flexbox w jednym rzędzie: etykieta + link -->
-                    <div class="d-flex align-items-center gap-2">
-                        <strong class="text-dark">Adres e-mail:</strong>
-                        <a href="mailto:xyz@student.uj.edu.pl" class="text-success fw-bold text-decoration-none">
-                            xyz@student.uj.edu.pl
-                        </a>
-                    </div>
+            <!-- ================= SEKCJA 2: PTAKI ================= -->
+            <section id="ptaki">
+                <h3 class="text-success-emphasis fw-bold border-bottom border-success pb-2 mb-3 d-flex align-items-center gap-2">
+                    <span>🦜</span> Barwne Ptaki Tropików
+                </h3>
+                <div class="d-flex flex-column flex-md-row gap-4">
+
+                    <!-- KARTA 3: TUKAN -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="tukan.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Tukan wielki z pomarańczowym dziobem"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalTukan"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Tukan Toco</h4>
+                            <p class="card-text text-secondary">Jaskrawy dziób o długości do 20 cm służy mu do sięgania po owoce oraz chłodzenia organizmu w upale.</p>
+                            
+                            <div class="border-start border-4 border-danger bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Dieta:</strong> Owoce, nasiona, owady</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Korony drzew Ameryki Południowej</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KARTA 4: PAPUGA ARA -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="ara.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Papuga Ara szkarłatna"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalAra"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Ara Szkarłatna</h4>
+                            <p class="card-text text-secondary">Niezwykle inteligentna papuga o mocnym dziobie rozłupującym orzechy. Łączy się w pary na całe życie.</p>
+                            
+                            <div class="border-start border-4 border-danger bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Rozpiętość skrzydeł:</strong> do 1 metra</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Wiecznie zielone lasy nizinne</small>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- ================= SEKCJA 3: PŁAZY ================= -->
+            <section id="plazy">
+                <h3 class="text-success-emphasis fw-bold border-bottom border-success pb-2 mb-3 d-flex align-items-center gap-2">
+                    <span>🐸</span> Egzotyczne Płazy
+                </h3>
+                <div class="d-flex flex-column flex-md-row gap-4">
+
+                    <!-- KARTA 5: DRZEWOŁAZ -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="drzewolaz.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Niebieski drzewołaz"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalDrzewolaz"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Drzewołaz Niebieski</h4>
+                            <p class="card-text text-secondary">Niewielki, jaskrawy płaz. Intensywny błękitny kolor ostrzega drapieżniki o silnej truciźnie w jego skórze.</p>
+                            
+                            <div class="border-start border-4 border-info bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Rozmiar:</strong> 3 – 4,5 cm</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Wilgotna ściółka Surinamu</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KARTA 6: CHWYTNICA CZERWONOOKA -->
+                    <article class="card animal-card flex-fill border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="overflow-hidden bg-dark position-relative" style="height: 220px;">
+                            <img src="chwytnica.jpg" 
+                                 class="card-img-top w-100 h-100 object-fit-cover clickable-img" 
+                                 alt="Chwytnica czerwonooka na liściu"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#modalChwytnica"
+                                 title="Kliknij, aby powiększyć">
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">🔍 Powiększ</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="card-title fw-bold text-success">Chwytnica Kolorowa</h4>
+                            <p class="card-text text-secondary">Nadrzewna żabka o wielkich czerwonych oczach. W nocy poluje na owady, a w dzień śpi przyklejona pod liśćmi.</p>
+                            
+                            <div class="border-start border-4 border-success bg-light p-2 px-3 rounded-end mt-auto">
+                                <small class="text-muted d-block"><strong>Cechy:</strong> Przylgi na palcach</small>
+                                <small class="text-muted d-block"><strong>Siedlisko:</strong> Lasy Ameryki Środkowej</small>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </section>
 
         </main>
 
-        <!-- STOPKA: szare tło, wyśrodkowany, przygaszony tekst -->
-        <footer class="bg-light text-secondary text-center py-3 border-top small">
-            &copy; 2026 Techniki WWW. Wszelkie prawa zastrzeżone.
+        <!-- STOPKA -->
+        <footer id="jungle-footer" class="bg-dark text-white-50 text-center py-4 border-top border-success border-opacity-25 d-flex flex-column justify-content-center align-items-center gap-1">
+            <p class="m-0 small text-white">&copy; 2026 Techniki WWW – Projekt Lasy Tropikalne.</p>
+            <small class="text-muted">Zbudowane przy użyciu Bootstrap 5, Flexbox i autorskich stylów CSS.</small>
         </footer>
 
     </div>
 
+    <!-- ================= OKNA MODALNE (POWIĘKSZENIA ZDJĘĆ) ================= -->
+
+    <!-- Modal Jaguar -->
+    <div class="modal fade" id="modalJaguar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">Jaguar Amerykański</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="jaguar.jpg" class="w-100 h-auto" alt="Jaguar">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Cętki jaguara tworzą wewnątrz tzw. rozetki z kropkami w środku, co odróżnia go od afrykańskiego lamparta.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Leniwiec -->
+    <div class="modal fade" id="modalLeniwiec" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title fw-bold">Leniwiec Trójpalczasty</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="leniwiec.jpg" class="w-100 h-auto" alt="Leniwiec">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Trawienie pojedynczego liścia może zająć leniwcowi nawet miesiąc ze względu na powolny metabolizm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tukan -->
+    <div class="modal fade" id="modalTukan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">Tukan Toco</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="tukan.jpg" class="w-100 h-auto" alt="Tukan">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Dziób tukana działa jak biologiczny grzejnik, pozwalając regulować temperaturę ciała w upalne dni.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ara -->
+    <div class="modal fade" id="modalAra" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">Ara Szkarłatna</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="ara.jpg" class="w-100 h-auto" alt="Ara">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Ary potrafią żyć na wolności ponad 50 lat i potrafią naśladować różnorodne dźwięki otoczenia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Drzewołaz -->
+    <div class="modal fade" id="modalDrzewolaz" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-info text-dark">
+                    <h5 class="modal-title fw-bold">Drzewołaz Niebieski</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="drzewolaz.jpg" class="w-100 h-auto" alt="Drzewołaz">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Intensywny błękitny kolor to zjawisko aposematyzmu – sygnał dla napastnika o silnej truciźnie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chwytnica -->
+    <div class="modal fade" id="modalChwytnica" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">Chwytnica Kolorowa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img src="chwytnica.jpg" class="w-100 h-auto" alt="Chwytnica">
+                    <div class="p-3 bg-light">
+                        <p class="mb-0 text-secondary">Gdy drapieżnik zbliża się do śpiącej żaby, ta nagle otwiera wielkie czerwone oczy, co pozwala jej zyskać ułamek sekundy na ucieczkę.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKRYPT BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
