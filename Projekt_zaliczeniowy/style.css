@@ -5,7 +5,7 @@
 /* --- 1. Paleta kolorów w zmiennych (zmień tu, a zmieni się cała strona) --- */
 :root {
     --kolor-glowny: #1f3a5f;      /* granat: nagłówki, nawigacja */
-    --kolor-akcent: #e07a1f;      /* pomarańcz: przyciski, linki */
+    --kolor-akcent: #b45309;      /* ciemny pomarańcz: kontrast 5:1 (WCAG AA) */
     --tlo: #f7f8fa;              /* tło strony */
     --tlo-karty: #ffffff;        /* tło kart i sekcji */
     --tekst: #222b36;            /* tekst podstawowy */
@@ -399,5 +399,59 @@ h2 { font-size: clamp(1.6rem, 4vw, 2rem); }
     #hero a {
         width: 100%;
         text-align: center;
+    }
+}
+
+
+/* ============================================
+   ETAP 5: dostępność
+   ============================================ */
+
+/* Link „Przejdź do treści": niewidoczny, dopóki nie dostanie fokusu (Tab) */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background-color: var(--kolor-akcent);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 6px 6px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Wyraźna ramka fokusu dla nawigacji klawiaturą (nie dla myszy) */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
+
+/* Cel skip linku nie potrzebuje ramki */
+main:focus {
+    outline: none;
+}
+
+/* Płynne przewijanie do sekcji; offset, żeby nic nie chowało się pod górą */
+html {
+    scroll-behavior: smooth;
+}
+
+main > section {
+    scroll-margin-top: 1rem;
+}
+
+/* Szanuj ustawienie systemu „ogranicz animacje" */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
     }
 }

@@ -12,10 +12,12 @@
 </head>
 <body>
 
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
 <header id="start">
     <nav aria-label="Główna nawigacja">
         <a href="#start" class="logo">Imię Nazwisko</a>
-        <button class="menu-przycisk" type="button" aria-expanded="false" aria-controls="menu-glowne" aria-label="Otwórz menu">&#9776;</button>
+        <button class="menu-przycisk" type="button" aria-expanded="false" aria-controls="menu-glowne" aria-label="Otwórz menu"><span aria-hidden="true">&#9776;</span></button>
         <ul id="menu-glowne">
             <li><a href="#o-mnie">O mnie</a></li>
             <li><a href="#projekty">Projekty</a></li>
@@ -25,16 +27,16 @@
     </nav>
 </header>
 
-<main>
+<main id="tresc" tabindex="-1">
 
-    <section id="hero">
-        <h1>Cześć, jestem Imię Nazwisko</h1>
+    <section id="hero" aria-labelledby="hero-naglowek">
+        <h1 id="hero-naglowek">Cześć, jestem Imię Nazwisko</h1>
         <p>Student informatyki. Tworzę strony internetowe i małe aplikacje.</p>
         <a href="#projekty">Zobacz moje projekty</a>
     </section>
 
-    <section id="o-mnie">
-        <h2>O mnie</h2>
+    <section id="o-mnie" aria-labelledby="o-mnie-naglowek">
+        <h2 id="o-mnie-naglowek">O mnie</h2>
         <figure>
             <!-- <img src="img/zdjecie.jpg" alt="Portret autora strony"> -->
             <figcaption>Imię Nazwisko</figcaption>
@@ -42,8 +44,8 @@
         <p>Krótki opis: kim jesteś, czego się uczysz, czym się interesujesz.</p>
     </section>
 
-    <section id="projekty">
-        <h2>Projekty</h2>
+    <section id="projekty" aria-labelledby="projekty-naglowek">
+        <h2 id="projekty-naglowek">Projekty</h2>
 
         <article>
             <h3>Projekt 1 – licznik w JavaScript</h3>
@@ -67,8 +69,8 @@
         </article>
     </section>
 
-    <section id="umiejetnosci">
-        <h2>Umiejętności</h2>
+    <section id="umiejetnosci" aria-labelledby="umiejetnosci-naglowek">
+        <h2 id="umiejetnosci-naglowek">Umiejętności</h2>
         <div>
             <div class="kolumny">
                 <div>
@@ -90,8 +92,8 @@
         </div>
     </section>
 
-    <section id="kontakt">
-        <h2>Kontakt</h2>
+    <section id="kontakt" aria-labelledby="kontakt-naglowek">
+        <h2 id="kontakt-naglowek">Kontakt</h2>
         <p>Napisz do mnie: <a href="mailto:twoj@email.pl">twoj@email.pl</a></p>
         <!-- Etap 7: tutaj trafi formularz z Bootstrapa -->
     </section>
