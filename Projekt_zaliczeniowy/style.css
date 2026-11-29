@@ -1,0 +1,152 @@
+/* ============================================
+   ETAP 2: paleta, typografia, dziedziczenie, selektory
+   ============================================ */
+
+/* --- 1. Paleta kolorów w zmiennych (zmiana tu spowoduje zmianę wyglądu całej strony) --- */
+:root {
+    --kolor-glowny: #1f3a5f;      /* granat: nagłówki, nawigacja */
+    --kolor-akcent: #e07a1f;      /* pomarańcz: przyciski, linki */
+    --tlo: #f7f8fa;              /* tło strony */
+    --tlo-karty: #ffffff;        /* tło kart i sekcji */
+    --tekst: #222b36;            /* tekst podstawowy */
+    --tekst-jasny: #5b6673;      /* podpisy, opisy dodatkowe */
+    --ramka: #d9dee5;
+}
+
+/* --- 2. Reset i dziedziczenie ---
+   Czcionkę, kolor i interlinię ustawiamy RAZ na body,
+   a wszystkie elementy potomne ją dziedziczą. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--tekst);
+    background-color: var(--tlo);
+}
+
+/* --- 3. Typografia: różna czcionka, waga i rozmiar --- */
+h1, h2, h3 {                                /* selektor grupowy */
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--kolor-glowny);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.8rem; font-weight: 800; }
+h2 { font-size: 2rem;   font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+p { margin: 0 0 1rem; }
+
+figcaption {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--tekst-jasny);
+}
+
+a {
+    color: var(--kolor-akcent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* --- 4. Selektory złożone --- */
+
+/* potomka: każdy link w nawigacji */
+header nav a {
+    color: #fff;
+}
+
+/* dziecka bezpośredniego: tylko <li> bezpośrednio w <ul> nawigacji */
+nav > ul > li {
+    list-style: none;
+}
+
+/* klasy + elementu: logo wyróżnione wagą i rozmiarem */
+nav a.logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* nawigacja: tło i odstępy */
+header {
+    background-color: var(--kolor-glowny);
+    padding: 1rem 1.5rem;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* sekcje: wspólny wygląd */
+main > section {
+    padding: 3rem 1.5rem;
+}
+
+/* co druga sekcja ma inne tło (pseudoklasa strukturalna) */
+main > section:nth-child(even) {
+    background-color: var(--tlo-karty);
+}
+
+/* sekcja hero: wyśrodkowany tekst */
+#hero {
+    text-align: center;
+    background-color: var(--tlo-karty);
+}
+
+/* przycisk-link w hero: selektor atrybutu / potomka */
+#hero a {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background-color: var(--kolor-akcent);
+    color: #fff;
+    border-radius: 6px;
+}
+
+/* sąsiedni: akapit zaraz po h1 jest większy (lead) */
+h1 + p {
+    font-size: 1.2rem;
+    color: var(--tekst-jasny);
+}
+
+/* karty projektów */
+article {
+    background-color: var(--tlo-karty);
+    border: 1px solid var(--ramka);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* obrazki: nie wychodzą poza kontener */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+article img {
+    border-radius: 6px;
+}
+
+/* linki do GitHuba w kartach: selektor atrybutu */
+article a[href*="github"] {
+    text-decoration: underline;
+}
+
+/* stopka */
+footer {
+    background-color: var(--kolor-glowny);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+footer p {
+    margin: 0;
+}
