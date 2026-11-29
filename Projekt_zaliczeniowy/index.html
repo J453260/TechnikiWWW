@@ -17,7 +17,10 @@
 <header id="start">
     <nav aria-label="Główna nawigacja">
         <a href="#start" class="logo">Imię Nazwisko</a>
-        <button class="menu-przycisk" type="button" aria-expanded="false" aria-controls="menu-glowne" aria-label="Otwórz menu"><span aria-hidden="true">&#9776;</span></button>
+        <span class="menu-wrap">
+        <input type="checkbox" id="menu-przelacznik" class="menu-przelacznik" aria-label="Otwórz lub zamknij menu">
+        <label for="menu-przelacznik" class="menu-przycisk" aria-hidden="true">&#9776;</label>
+      </span>
         <ul id="menu-glowne">
             <li><a href="#o-mnie">O mnie</a></li>
             <li><a href="#projekty">Projekty</a></li>
@@ -104,6 +107,5 @@
     <p>&copy; 2026 Imię Nazwisko</p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
