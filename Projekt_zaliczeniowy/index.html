@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -55,6 +56,7 @@
             <!-- <img src="img/projekt1.png" alt="Zrzut ekranu licznika z przyciskiem start/pauza"> -->
             <p>Licznik oparty na setInterval, z pauzą i wznawianiem.</p>
             <a href="#">Kod na GitHubie</a>
+            <a href="#modal-projekt1" class="btn btn-outline-primary btn-sm ms-2">Szczegóły</a>
         </article>
 
         <article>
@@ -97,11 +99,64 @@
 
     <section id="kontakt" aria-labelledby="kontakt-naglowek">
         <h2 id="kontakt-naglowek">Kontakt</h2>
-        <p>Napisz do mnie: <a href="mailto:twoj@email.pl">twoj@email.pl</a></p>
-        <!-- Etap 7: tutaj trafi formularz z Bootstrapa -->
+        <div class="row g-4">
+
+            <div class="col-12 col-md-7">
+                <!-- Formularz: klasy Bootstrapa. Bez serwera wysyła wiadomość przez program pocztowy (mailto) -->
+                <form action="mailto:twoj@email.pl" method="post" enctype="text/plain">
+                    <div class="mb-3">
+                        <label for="imie" class="form-label">Imię</label>
+                        <input type="text" class="form-control" id="imie" name="imie" autocomplete="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Adres e-mail</label>
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="wiadomosc" class="form-label">Wiadomość</label>
+                        <textarea class="form-control" id="wiadomosc" name="wiadomosc" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Wyślij wiadomość</button>
+                </form>
+            </div>
+
+            <div class="col-12 col-md-5">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Dane kontaktowe</h3>
+                        <p class="card-text">Chętnie porozmawiam o projektach i praktykach.</p>
+                        <ul class="list-unstyled mb-0">
+                            <li>E-mail: <a href="mailto:twoj@email.pl">twoj@email.pl</a></li>
+                            <li>GitHub: <a href="https://github.com/" rel="noopener">twoj-profil</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </section>
 
 </main>
+
+<!-- Pop-up Bootstrap bez JS: otwiera się przez :target (link #modal-projekt1), zamyka linkiem #projekty -->
+<div class="modal" id="modal-projekt1" role="dialog" aria-modal="true" aria-labelledby="modal-projekt1-tytul" tabindex="-1">
+    <a href="#projekty" class="modal-tlo" aria-label="Zamknij okno" tabindex="-1"></a>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-4" id="modal-projekt1-tytul">Projekt 1 – licznik w JavaScript</h2>
+                <a href="#projekty" class="btn-close" aria-label="Zamknij"></a>
+            </div>
+            <div class="modal-body">
+                <p>Licznik zwiększa wartość co sekundę. Pierwsze kliknięcie uruchamia go, kolejne wstrzymuje, a następne wznawia bez zerowania wyniku.</p>
+                <p class="mb-0"><strong>Technologie:</strong> HTML, CSS, JavaScript (setInterval, clearInterval).</p>
+            </div>
+            <div class="modal-footer">
+                <a href="#projekty" class="btn btn-primary">Zamknij</a>
+            </div>
+        </div>
+    </div>
+</div>
 
 <footer>
     <p>&copy; 2026 Imię Nazwisko</p>

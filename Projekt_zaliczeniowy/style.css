@@ -615,3 +615,67 @@ a {
     color: var(--kolor-akcent-ciemny);
     text-decoration: underline;
 }
+
+
+/* ============================================
+   ETAP 7: Bootstrap (dopasowanie do naszej palety)
+   Bootstrap ładuje się PRZED tym plikiem, więc nasze reguły go nadpisują
+   ============================================ */
+
+/* Przyciski Bootstrapa w kolorach naszej palety (zmienne --bs-btn-*) */
+.btn-primary {
+    --bs-btn-bg: var(--kolor-akcent);
+    --bs-btn-border-color: var(--kolor-akcent);
+    --bs-btn-hover-bg: var(--kolor-akcent-ciemny);
+    --bs-btn-hover-border-color: var(--kolor-akcent-ciemny);
+    --bs-btn-active-bg: var(--kolor-akcent-ciemny);
+    --bs-btn-active-border-color: var(--kolor-akcent-ciemny);
+    --bs-btn-focus-shadow-rgb: 180, 83, 9;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--kolor-akcent);
+    --bs-btn-border-color: var(--kolor-akcent);
+    --bs-btn-hover-bg: var(--kolor-akcent);
+    --bs-btn-hover-border-color: var(--kolor-akcent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--kolor-akcent-ciemny);
+    --bs-btn-active-border-color: var(--kolor-akcent-ciemny);
+}
+
+/* Pola formularza: fokus w kolorze akcentu */
+.form-control:focus {
+    border-color: var(--kolor-akcent);
+    box-shadow: 0 0 0 0.25rem rgba(180, 83, 9, 0.25);
+}
+
+/* Karta z danymi kontaktowymi: ten sam wygląd co karty projektów */
+.card {
+    background-color: var(--tlo-karty);
+    border-color: var(--ramka);
+}
+
+.card-title {
+    margin-top: 0;
+}
+
+/* --- Pop-up bez JS: :target pokazuje modal, gdy adres kończy się na jego id --- */
+.modal:target {
+    display: block;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* przezroczysty link na całym tle: kliknięcie poza oknem zamyka pop-up */
+.modal-tlo {
+    position: absolute;
+    inset: 0;
+}
+
+.modal-dialog {
+    position: relative;   /* okno nad linkiem tła */
+}
+
+/* btn-close jest w Bootstrapie dla <button>, my używamy <a> */
+a.btn-close {
+    display: block;
+}
