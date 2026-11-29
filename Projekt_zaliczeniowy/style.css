@@ -450,8 +450,150 @@ main > section {
         scroll-behavior: auto;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
         transition: none !important;
         animation: none !important;
     }
+}
+
+
+/* ============================================
+   ETAP 6: pseudoklasy, przejścia i pseudoelementy
+   ============================================ */
+
+/* Zmienna z czasem przejścia: jedna wartość dla całej strony */
+:root {
+    --czas: 0.25s;
+    --kolor-akcent-ciemny: #8f4207;   /* akcent po najechaniu (kontrast ok. 7:1) */
+}
+
+/* --- Nawigacja: animowane podkreślenie (::after + :hover) --- */
+nav ul a {
+    position: relative;               /* punkt odniesienia dla ::after */
+    padding-block: 0.25rem;
+}
+
+nav ul a::after {
+    content: "";                      /* pseudoelement musi mieć content */
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #ffbf47;
+    transform: scaleX(0);             /* na start: linia ma szerokość 0 */
+    transform-origin: left;
+    transition: transform var(--czas) ease;
+}
+
+nav ul a:hover::after,
+nav ul a:focus-visible::after {
+    transform: scaleX(1);             /* po najechaniu rozwija się na całą szerokość */
+}
+
+/* Logo lekko zmienia kolor */
+nav a.logo {
+    transition: color var(--czas) ease;
+}
+
+nav a.logo:hover {
+    color: #ffbf47;
+}
+
+/* --- Przycisk w hero: zmiana koloru i lekkie uniesienie --- */
+#hero a {
+    transition: background-color var(--czas) ease,
+    transform var(--czas) ease,
+    box-shadow var(--czas) ease;
+}
+
+#hero a:hover {
+    background-color: var(--kolor-akcent-ciemny);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Karty projektów: unoszą się i dostają cień --- */
+article {
+    overflow: hidden;                 /* obrazek przy powiększeniu nie wychodzi z karty */
+    transition: transform var(--czas) ease,
+    box-shadow var(--czas) ease,
+    border-color var(--czas) ease;
+}
+
+article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(31, 58, 95, 0.15);
+    border-color: var(--kolor-akcent);
+}
+
+/* Obrazek w karcie lekko się powiększa (gdy odkomentujesz <img>) */
+article img {
+    transition: transform 0.4s ease;
+}
+
+article:hover img {
+    transform: scale(1.05);
+}
+
+/* --- Linki w kartach: strzałka (::after) przesuwa się po najechaniu --- */
+article a::after {
+    content: " \2192";               /* znak → */
+    display: inline-block;
+    transition: transform var(--czas) ease;
+}
+
+article a:hover {
+    color: var(--kolor-akcent-ciemny);
+}
+
+article a:hover::after {
+    transform: translateX(4px);
+}
+
+/* --- Nagłówki sekcji: akcentowa kreska pod h2 (::after) --- */
+main > section > h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-top: 0.5rem;
+    background-color: var(--kolor-akcent);
+    border-radius: 2px;
+    transition: width var(--czas) ease;
+}
+
+main > section > h2:hover::after {
+    width: 6rem;                      /* kreska się wydłuża */
+}
+
+/* --- Lista umiejętności: własne punktory (::before) --- */
+.kolumny ul {
+    padding: 0;
+}
+
+.kolumny li {
+    list-style: none;
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+}
+
+.kolumny li::before {
+    content: "\25B8";                /* znak ▸ */
+    position: absolute;
+    left: 0;
+    color: var(--kolor-akcent);
+}
+
+/* --- Linki w treści: kolor zmienia się płynnie --- */
+a {
+    transition: color var(--czas) ease;
+}
+
+#kontakt a:hover {
+    color: var(--kolor-akcent-ciemny);
+    text-decoration: underline;
 }
